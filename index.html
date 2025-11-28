@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JUSTXYZJK - AI Digital Solutions</title>
+  <style>
+    :root {
+      --primary: #6a11cb;
+      --secondary: #ff6a00;
+      --accent: #00e5ff;
+      --dark: #0b1020;
+      --light: #ffffff;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      background: radial-gradient(circle at top, #1a237e, #000000 65%);
+      color: var(--light);
+      min-height: 100vh;
+    }
+    header {
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      padding: 18px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .logo {
+      font-size: 26px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+    nav a {
+      color: var(--light);
+      text-decoration: none;
+      margin-left: 18px;
+      font-size: 15px;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      padding: 50px 40px 30px;
+      gap: 30px;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-text {
+      flex: 1 1 320px;
+      max-width: 520px;
+    }
+    .hero-text h1 {
+      font-size: 34px;
+      margin-bottom: 12px;
+    }
+    .hero-text h1 span {
+      color: var(--accent);
+    }
+    .hero-text p {
+      font-size: 16px;
+      line-height: 1.6;
+      opacity: 0.9;
+      margin-bottom: 18px;
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .badge {
+      border-radius: 20px;
+      padding: 6px 14px;
+      font-size: 12px;
+      border: 1px solid rgba(255,255,255,0.4);
+      background: rgba(0,0,0,0.35);
+    }
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      padding: 10px 20px;
+      border-radius: 30px;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
+      text-decoration: none;
+      display: inline-block;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(90deg, var(--secondary), var(--primary));
+      color: var(--light);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    }
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.95;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.6);
+    }
+    .hero-visual {
+      flex: 1 1 280px;
+      max-width: 480px;
+      background: radial-gradient(circle at top, #651fff, #004d40);
+      border-radius: 20px;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.7);
+    }
+    .hero-visual::before {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(0,229,255,0.7), transparent);
+      top: -40px;
+      right: -60px;
+      opacity: 0.7;
+    }
+    .hero-visual-inner {
+      position: relative;
+      z-index: 1;
+    }
+    .hero-visual h2 {
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+    .hero-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .metric {
+      flex: 1 1 120px;
+      background: rgba(0,0,0,0.45);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: left;
+      font-size: 12px;
+    }
+    .metric strong {
+      display: block;
+      font-size: 18px;
+      color: var(--accent);
+    }
+    section {
+      padding: 30px 40px;
+    }
+    section h2 {
+      font-size: 24px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+    section p.section-intro {
+      text-align: center;
+      font-size: 14px;
+      opacity: 0.9;
+      max-width: 640px;
+      margin: 0 auto 20px;
+    }
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      justify-content: center;
+    }
+    .card {
+      flex: 1 1 240px;
+      max-width: 280px;
+      background: linear-gradient(145deg, rgba(106,17,203,0.3), rgba(0,229,255,0.1));
+      border-radius: 16px;
+      padding: 16px;
+      border: 1px solid rgba(255,255,255,0.15);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+    }
+    .card h3 {
+      font-size: 18px;
+      margin-bottom: 6px;
+      color: var(--accent);
+    }
+    .card p {
+      font-size: 13px;
+      line-height: 1.5;
+      opacity: 0.95;
+    }
+    .founder {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+      justify-content: center;
+      margin-top: 10px;
+    }
+    .founder-photo {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 3px solid var(--accent);
+      background: url("https://via.placeholder.com/300x300.png?text=Founder+Photo") center/cover no-repeat;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.7);
+    }
+    .founder-text {
+      max-width: 480px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .contact {
+      background: linear-gradient(120deg, #1a237e, #4a148c);
+      border-top: 1px solid rgba(255,255,255,0.15);
+    }
+    .contact-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      margin-top: 10px;
+    }
+    .contact-box {
+      flex: 1 1 260px;
+      max-width: 320px;
+      background: rgba(0,0,0,0.35);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .contact-box h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+      color: var(--accent);
+    }
+    .contact-details p {
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+    .contact-details a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .contact-details a:hover {
+      text-decoration: underline;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    input, textarea {
+      border-radius: 8px;
+      border: none;
+      padding: 8px 10px;
+      font-size: 13px;
+      outline: none;
+    }
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+    .form-btn {
+      align-self: flex-start;
+      margin-top: 4px;
+    }
+    footer {
+      text-align: center;
+      padding: 12px 10px;
+      font-size: 12px;
+      background: #02040f;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      opacity: 0.9;
+    }
+    @media (max-width: 700px) {
+      header {
+        padding: 14px 18px;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .hero {
+        padding: 30px 18px 18px;
+      }
+      section {
+        padding: 24px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">JUSTXYZJK</div>
+  <nav>
+    <a href="#services">Services</a>
+    <a href="#founder">Founder</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-text">
+    <h1>AI-Powered Growth with <span>JUSTXYZJK</span></h1>
+    <p>
+      JUSTXYZJK is a future-ready AI digital solutions startup that helps businesses grow using smart automation, data-driven marketing and modern technology.
+      Designed as a cutting-edge company for tomorrow’s world, it shows how innovation and creativity can turn ideas into real impact.
+    </p>
+    <div class="hero-badges">
+      <div class="badge">AI Digital Marketing</div>
+      <div class="badge">Automation & Analytics</div>
+      <div class="badge">Future-Ready Startup</div>
+    </div>
+    <div class="hero-buttons">
+      <a href="#contact" class="btn btn-primary">Get a Free Strategy Call</a>
+      <a href="#services" class="btn btn-secondary">View AI Services</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-visual-inner">
+      <h2>Smart Dashboard Snapshot</h2>
+      <p style="font-size:13px; opacity:0.9;">
+        A colorful AI dashboard showing how JUSTXYZJK improves traffic, leads and sales for clients over time.
+      </p>
+      <div class="hero-metrics">
+        <div class="metric">
+          <strong>+230%</strong>
+          Traffic growth using AI SEO and content optimization.
+        </div>
+        <div class="metric">
+          <strong>+150%</strong>
+          More leads from automated campaigns and chatbots.
+        </div>
+        <div class="metric">
+          <strong>24/7</strong>
+          Smart systems working all day to support clients.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <h2>AI Services by JUSTXYZJK</h2>
+  <p class="section-intro">
+    The startup focuses on powerful but simple services so any business can use AI and automation without needing to be a tech expert.
+  </p>
+  <div class="cards">
+    <div class="card">
+      <h3>AI Digital Marketing</h3>
+      <p>
+        Uses AI tools to improve ads, content and social media, helping brands reach the right people at the right time with colorful, engaging campaigns.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Automation & Chatbots</h3>
+      <p>
+        Builds smart chatbots and automated replies so customers get fast answers, while businesses save time and work more efficiently.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Data & Growth Analytics</h3>
+      <p>
+        Turns raw data into clear charts and insights, making it easier to see what is working and where to improve for better future growth.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Brand & Website Design</h3>
+      <p>
+        Creates modern, colorful websites and brand identities that look professional and trustworthy, perfect for startups and small businesses.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="founder">
+  <h2>About the Founder</h2>
+  <div class="founder">
+    <div class="founder-photo"></div>
+    <div class="founder-text">
+      <p>
+        JUSTXYZJK is founded by a creative and ambitious student who wants to bring together technology, business and design in one powerful startup idea.
+        The goal is to prove that a modern business can be both colorful and professional while still focusing on real-world impact for clients.
+      </p>
+      <p>
+        The concept shows strong vision for the future, clear service ideas and a professional online presence, which makes it an excellent example for classroom presentations, portfolios and competitions.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <h2>Contact JUSTXYZJK</h2>
+  <p class="section-intro">
+    This section shows how easy it is for future clients to connect with the startup for projects, questions or collaborations.
+  </p>
+  <div class="contact-grid">
+    <div class="contact-box contact-details">
+      <h3>Quick Contact</h3>
+      <p>Phone (one-click call on mobile):</p>
+      <p><a href="tel:+918252311887">+91 8252311887</a></p>
+      <p>Email:</p>
+      <p><a href="mailto:info@janmjaykumar83@gmail.com">info@janmjaykumar83@gmail.com</a></p>
+      <p style="margin-top:8px; font-size:13px; opacity:0.9;">
+        Available 24x7 for messages, project ideas and business inquiries.
+      </p>
+    </div>
+
+    <div class="contact-box">
+      <h3>Send a Message</h3>
+      <form action="mailto:janmjaykumar83@gmail.com" method="post" enctype="text/plain">
+        <input type="text" name="name" placeholder="Your Name" required />
+        <input type="email" name="email" placeholder="Your Email" required />
+        <textarea name="message" placeholder="Your Message or Project Idea"></textarea>
+        <button type="submit" class="btn btn-primary form-btn">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2025 JUSTXYZJK – AI Digital Solutions Startup Concept | Designed for academic excellence.
+</footer>
+
+</body>
+</html>
